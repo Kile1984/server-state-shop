@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "../api/productsApi";
 
-export const useProducts = function (selectedCategory) {
+export const useProducts = function (selectedCategory, page) {
   const productsQuery = useQuery({
-    queryKey: ["products", selectedCategory],
+    queryKey: ["products", selectedCategory, page],
     queryFn: () => getProducts(selectedCategory),
     staleTime: 60_000,
   });

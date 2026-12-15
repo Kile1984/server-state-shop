@@ -1,9 +1,11 @@
 export const ProductFilters = function ({
   selectedCategory,
   setSelectedCategory,
+  setPage,
 }) {
   const handleChange = function (e) {
     setSelectedCategory(e.target.value);
+    setPage(1);
   };
   return (
     <select onChange={handleChange} value={selectedCategory}>

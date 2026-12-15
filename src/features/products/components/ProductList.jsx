@@ -1,10 +1,16 @@
+import { useEffect } from "react";
 import { useProducts } from "../hooks/useProducts";
 import { ProductCard } from "./ProductCard";
 
-export const ProductList = function ({ selectedCategory }) {
-  console.log(selectedCategory);
-  const { data, isLoading, isError, error, isFetching } =
-    useProducts(selectedCategory);
+export const ProductList = function ({ selectedCategory, page, setTotal }) {
+  const { data, isLoading, isError, error, isFetching } = useProducts(
+    selectedCategory,
+    page,
+  );
+
+  useEffect(() => {
+    if (data) setTotal(data.total);
+  }, [data?.total]);
 
   if (isLoading) {
     return <p>Loading...</p>;
