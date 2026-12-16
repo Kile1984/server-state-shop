@@ -7,6 +7,7 @@ export const Shop = function () {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const limit = 10;
 
   return (
     <>
@@ -19,8 +20,14 @@ export const Shop = function () {
         selectedCategory={selectedCategory}
         page={page}
         setTotal={setTotal}
+        limit={limit}
       />
-      <ProductPagination page={page} total={total} />
+      <ProductPagination
+        page={page}
+        setPage={setPage}
+        total={total}
+        limit={limit}
+      />
     </>
   );
 };

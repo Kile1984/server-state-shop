@@ -1,7 +1,9 @@
-export const getProducts = async function (category) {
+export const getProducts = async function (category, page, limit) {
+  const skip = (page - 1) * limit;
+
   const url = category
-    ? `https://dummyjson.com/products/category/${category}`
-    : "https://dummyjson.com/products";
+    ? `https://dummyjson.com/products/category/${category}?limit=${limit}&skip=${skip}`
+    : `https://dummyjson.com/products?limit=${limit}&skip=${skip}`;
 
   const response = await fetch(url);
 
