@@ -8,10 +8,12 @@ export const ProductPagination = function ({ page, setPage, total, limit }) {
     setPage(i);
   };
 
-  console.log({ total, limit, pages: Math.ceil(total / limit) });
-
   return buttons.map((btn) => (
-    <button key={btn} onClick={() => handleClick(btn)}>
+    <button
+      key={btn}
+      onClick={() => handleClick(btn)}
+      className={page === btn ? "active" : ""}
+    >
       {btn}
     </button>
   ));

@@ -11,7 +11,5 @@ export const getProducts = async function (category, page, limit) {
 
   const data = await response.json();
 
-  console.log(data);
-
   return data;
 };
