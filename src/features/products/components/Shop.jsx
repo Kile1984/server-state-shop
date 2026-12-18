@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ProductList } from "./ProductList";
 import { ProductFilters } from "./ProductFilters";
 import { ProductPagination } from "./ProductPagination";
+import { ContactForm } from "./contactForm";
 
 export const Shop = function () {
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -28,6 +29,8 @@ export const Shop = function () {
         total={total}
         limit={limit}
       />
+
+      <ContactForm />
     </>
   );
 };

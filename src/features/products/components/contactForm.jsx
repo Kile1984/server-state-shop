@@ -1,0 +1,128 @@
+import { useState } from "react";
+import { validateForm } from "../../utils/validation";
+import { FormErrors } from "./FormErrors";
+
+export function ContactForm() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const [touched, setTouched] = useState({
+    name: false,
+    email: false,
+    subject: false,
+    message: false,
+  });
+
+  const handleChange = function (e) {
+    const { name, value } = e.target;
+
+    const updatedFormData = {
+      ...formData,
+      [name]: value,
+    };
+
+    setFormData(updatedFormData);
+
+    if (touched[name]) {
+      const validationErrors = validateForm(updatedFormData);
+      setErrors(validationErrors);
+    }
+  };
+
+  const handleSubmit = function (e) {
+    e.preventDefault();
+
+    const validationErrors = validateForm(formData);
+
+    setErrors(validationErrors);
+
+    const hasErrors = Object.values(errors).some((error) => error !== "");
+
+    if (hasErrors) return;
+  };
+
+  const handleBlur = function (e) {
+    const { name } = e.target;
+
+    setTouched((prev) => ({
+      ...prev,
+      [name]: true,
+    }));
+
+    const validationErrors = validateForm(formData);
+
+    setErrors(validationErrors);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="name">Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your name"
+          value={formData.name}
+          onChange={handleChange}
+          onBlur={handleBlur}
+        />
+        {touched.name && errors.name && <FormErrors error={errors.name} />}
+      </div>
+
+      <div>
+        <label htmlFor="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          value={formData.email}
+          onChange={handleChange}
+          onBlur={handleBlur}
+        />
+        {touched.email && errors.email && <FormErrors error={errors.email} />}
+      </div>
+
+      <div>
+        <label htmlFor="subject">Subject</label>
+        <input
+          type="text"
+          id="subject"
+          name="subject"
+          placeholder="Enter subject"
+          value={formData.subject}
+          onChange={handleChange}
+          onBlur={handleBlur}
+        />
+        {touched.subject && errors.subject && (
+          <FormErrors error={errors.subject} />
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Enter your message"
+          rows={5}
+          value={formData.message}
+          onChange={handleChange}
+          onBlur={handleBlur}
+        />
+        {touched.message && errors.message && (
+          <FormErrors error={errors.message} />
+        )}
+      </div>
+
+      <button type="submit">Send message</button>
+    </form>
+  );
+}
