@@ -19,7 +19,12 @@ export function ContactForm() {
     message: false,
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
   const handleChange = function (e) {
+    setIsSubmitted(false);
+
     const { name, value } = e.target;
 
     const updatedFormData = {
@@ -35,16 +40,48 @@ export function ContactForm() {
     }
   };
 
-  const handleSubmit = function (e) {
+  const handleSubmit = async function (e) {
     e.preventDefault();
 
-    const validationErrors = validateForm(formData);
+    try {
+      const validationErrors = validateForm(formData);
 
-    setErrors(validationErrors);
+      setErrors(validationErrors);
 
-    const hasErrors = Object.values(errors).some((error) => error !== "");
+      const hasErrors = Object.values(validationErrors).some(
+        (error) => error !== "",
+      );
 
-    if (hasErrors) return;
+      if (hasErrors) return;
+
+      setIsSubmitting(true);
+
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1500);
+      });
+
+      setIsSubmitted(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+
+      setErrors({});
+
+      setTouched({
+        name: false,
+        email: false,
+        subject: false,
+        message: false,
+      });
+    } catch (err) {
+      console.log("Error" + err);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleBlur = function (e) {
@@ -122,7 +159,11 @@ export function ContactForm() {
         )}
       </div>
 
-      <button type="submit">Send message</button>
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Sending..." : "Send message"}
+      </button>
+
+      <p>{isSubmitted ? "Uspesno slanje forme" : ""}</p>
     </form>
   );
 }
