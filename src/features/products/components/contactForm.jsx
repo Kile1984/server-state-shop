@@ -98,72 +98,74 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="name">Name</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          placeholder="Enter your name"
-          value={formData.name}
-          onChange={handleChange}
-          onBlur={handleBlur}
-        />
-        {touched.name && errors.name && <FormErrors error={errors.name} />}
-      </div>
+    <>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            value={formData.name}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.name && errors.name && <FormErrors error={errors.name} />}
+        </div>
 
-      <div>
-        <label htmlFor="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="Enter your email"
-          value={formData.email}
-          onChange={handleChange}
-          onBlur={handleBlur}
-        />
-        {touched.email && errors.email && <FormErrors error={errors.email} />}
-      </div>
+        <div>
+          <label htmlFor="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            value={formData.email}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.email && errors.email && <FormErrors error={errors.email} />}
+        </div>
 
-      <div>
-        <label htmlFor="subject">Subject</label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          placeholder="Enter subject"
-          value={formData.subject}
-          onChange={handleChange}
-          onBlur={handleBlur}
-        />
-        {touched.subject && errors.subject && (
-          <FormErrors error={errors.subject} />
-        )}
-      </div>
+        <div>
+          <label htmlFor="subject">Subject</label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            placeholder="Enter subject"
+            value={formData.subject}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.subject && errors.subject && (
+            <FormErrors error={errors.subject} />
+          )}
+        </div>
 
-      <div>
-        <label htmlFor="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          placeholder="Enter your message"
-          rows={5}
-          value={formData.message}
-          onChange={handleChange}
-          onBlur={handleBlur}
-        />
-        {touched.message && errors.message && (
-          <FormErrors error={errors.message} />
-        )}
-      </div>
+        <div>
+          <label htmlFor="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Enter your message"
+            rows={5}
+            value={formData.message}
+            onChange={handleChange}
+            onBlur={handleBlur}
+          />
+          {touched.message && errors.message && (
+            <FormErrors error={errors.message} />
+          )}
+        </div>
 
-      <button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Sending..." : "Send message"}
-      </button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Sending..." : "Send message"}
+        </button>
 
-      <p>{isSubmitted ? "Uspesno slanje forme" : ""}</p>
-    </form>
+        <p>{isSubmitted ? "Uspesno slanje forme" : ""}</p>
+      </form>
+    </>
   );
 }
