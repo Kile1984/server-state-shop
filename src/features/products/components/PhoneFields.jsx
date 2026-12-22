@@ -1,25 +1,27 @@
-import { useState } from "react";
 import { validateInput } from "../../utils/validateInput";
 
-export function PhoneFields() {
-  const [phones, setPhones] = useState([
-    {
-      id: crypto.randomUUID(),
-      value: "",
-    },
-  ]);
-
-  const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
-
-  const updatePhone = function (id, value) {
-    setPhones((prev) =>
-      prev.map((phone) => (phone.id === id ? { ...phone, value } : phone)),
-    );
-  };
-
+export function PhoneFields({
+  setFormData,
+  phones,
+  setPhones,
+  touched,
+  setTouched,
+  errors,
+  setErrors,
+}) {
   const addPhone = function (phone) {
     setPhones((prev) => [...prev, phone]);
+  };
+
+  const updatePhone = function (id, value) {
+    setFormData((prev) => {
+      return {
+        ...prev,
+        phones: prev.phones.map((phone) =>
+          phone.id === id ? { ...phone, value } : phone,
+        ),
+      };
+    });
   };
 
   const removePhone = function (id) {

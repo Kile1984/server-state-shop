@@ -4,15 +4,21 @@ import { FormErrors } from "./FormErrors";
 import { PhoneFields } from "./PhoneFields";
 
 export function ContactForm() {
+  // STATE
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    phones: [
+      {
+        id: crypto.randomUUID(),
+        value: "",
+      },
+    ],
   });
 
   const [errors, setErrors] = useState({});
-
   const [touched, setTouched] = useState({
     name: false,
     email: false,
@@ -23,6 +29,7 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  // HANDLERS
   const handleChange = function (e) {
     setIsSubmitted(false);
 
@@ -160,7 +167,15 @@ export function ContactForm() {
             <FormErrors error={errors.message} />
           )}
         </div>
-        <PhoneFields />
+
+        <PhoneFields
+          setFormData={setFormData}
+          phones={formData.phones}
+          touched={touched}
+          setTouched={setTouched}
+          errors={errors}
+          setErrors={setErrors}
+        />
 
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Sending..." : "Send message"}
