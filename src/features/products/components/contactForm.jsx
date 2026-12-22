@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { validateForm } from "../../utils/validation";
 import { FormErrors } from "./FormErrors";
+import { PhoneFields } from "./PhoneFields";
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
@@ -159,6 +160,7 @@ export function ContactForm() {
             <FormErrors error={errors.message} />
           )}
         </div>
+        <PhoneFields />
 
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Sending..." : "Send message"}
