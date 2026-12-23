@@ -3,7 +3,6 @@ import { validateInput } from "../../utils/validateInput";
 export function PhoneFields({
   setFormData,
   phones,
-  setPhones,
   touched,
   setTouched,
   errors,
@@ -25,7 +24,10 @@ export function PhoneFields({
   };
 
   const removePhone = function (id) {
-    setPhones((prev) => prev.filter((phone) => phone.id !== id));
+    setFormData((prev) => ({
+      ...prev,
+      phones: prev.phones.filter((p) => p.id !== id),
+    }));
 
     setErrors((prev) => {
       const { [id]: removed, ...rest } = prev;
@@ -69,8 +71,9 @@ export function PhoneFields({
   return (
     <div className="phone-fields">
       <h3>Telefonski brojevi</h3>
-      {phones.map((phone) => (
+      {phones.map((phone, i) => (
         <div key={phone.id}>
+          <span>{i + 1}</span>
           <input
             type="tel"
             id={phone.id}

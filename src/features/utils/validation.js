@@ -1,3 +1,5 @@
+import { validateInput } from "./validateInput";
+
 export function validateFirstName(value) {
   const validValue = value.trim();
   const nameRegex = /^\p{L}+$/u;
@@ -83,6 +85,11 @@ export function validateForm(formData) {
   errors.email = validateEmail(formData.email);
   errors.subject = validateSubject(formData.subject);
   errors.message = validateMessage(formData.message);
+
+  errors.phones = formData.phones.reduce((acc, phone) => {
+    acc[phone.id] = validateInput(phone.value);
+    return acc;
+  }, {});
 
   return errors;
 }

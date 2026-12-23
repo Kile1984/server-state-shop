@@ -60,6 +60,8 @@ export function ContactForm() {
         (error) => error !== "",
       );
 
+      console.log(hasErrors);
+
       if (hasErrors) return;
 
       setIsSubmitting(true);
@@ -75,6 +77,7 @@ export function ContactForm() {
         email: "",
         subject: "",
         message: "",
+        phones: [],
       });
 
       setErrors({});
