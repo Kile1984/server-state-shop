@@ -10,7 +10,7 @@ export function PhoneFields({
   setErrors,
 }) {
   const addPhone = function (phone) {
-    setPhones((prev) => [...prev, phone]);
+    setFormData((prev) => ({ ...prev, phones: [...prev.phones, phone] }));
   };
 
   const updatePhone = function (id, value) {
